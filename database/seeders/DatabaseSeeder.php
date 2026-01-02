@@ -21,5 +21,30 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Sample products for the simple product page
+        \App\Models\Product::create([
+            'name' => 'Classic T-Shirt',
+            'description' => 'Comfortable cotton t-shirt with a relaxed fit.',
+            'price' => 19.99,
+            'size' => 'M',
+            'color' => 'Blue',
+            'material' => 'Cotton',
+            'category' => 'Apparel',
+            'brand' => 'Acme',
+            'status' => true,
+        ]);
+
+        \App\Models\Product::create([
+            'name' => 'Stainless Water Bottle',
+            'description' => 'Insulated water bottle keeps drinks cold for 24 hours.',
+            'price' => 24.5,
+            'size' => '750ml',
+            'color' => 'Silver',
+            'material' => 'Stainless Steel',
+            'category' => 'Accessories',
+            'brand' => 'Hydro',
+            'status' => true,
+        ]);
     }
 }

@@ -41,6 +41,12 @@ return [
             'provider' => 'users',
         ],
 
+        'sanctum' => [
+            'driver' => 'sanctum',    // Added for API token authentication
+            'provider' => 'users',
+            'hash' => false,
+        ],
+
         'backend' => [
             'driver' => 'session',
             'provider' => 'backend_users',

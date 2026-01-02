@@ -8,6 +8,9 @@ Route::get('/', function () {
     return redirect('/login');
 });
 
+// Public product CRUD routes
+Route::resource('products', App\Http\Controllers\Products\ProductsController::class);
+
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
@@ -20,4 +23,5 @@ Route::middleware('auth:backend')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
     Route::post('/profile/update', [DashboardController::class, 'updateProfile'])->name('profile.update');
+    Route::resource('products', App\Http\Controllers\Products\ProductsController::class);
 });

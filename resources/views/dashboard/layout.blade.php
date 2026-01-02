@@ -275,9 +275,9 @@
             <div class="user-menu">
                 <div class="user-info">
                     <div class="user-avatar">
-                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </div>
-                    <div class="user-name">{{ $user->name }}</div>
+                    <div class="user-name">{{ auth()->user()->name }}</div>
                 </div>
                 <form action="/logout" method="POST" style="display: inline;">
                     @csrf
@@ -292,6 +292,9 @@
         <div class="nav">
             <a href="/dashboard" class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}">
                 Dashboard
+            </a>
+            <a href="/products" class="nav-item {{ request()->is('products*') ? 'active' : '' }}">
+                Products
             </a>
             <a href="/profile" class="nav-item {{ request()->is('profile') ? 'active' : '' }}">
                 Profile
